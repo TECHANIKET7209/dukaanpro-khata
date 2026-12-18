@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d7665"><title>DukaanPro Khata</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#087f6a">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">D<span>+</span></div><h1>DukaanPro Khata</h1><p>Apni dukaan ka hisaab, ek jagah.</p>
+      <label>Owner ka naam<input id="ownerName" required placeholder="Jaise: Aniket Kumar"></label>
+      <label>PIN (demo login)<input id="ownerPin" required inputmode="numeric" type="password" minlength="4" placeholder="4 digit PIN"></label>
+      <button class="primary full">Dashboard kholen</button>
+      <small>Yeh abhi local demo login hai. Live customer data ke liye secure server login setup karna hoga.</small>
+    </form>
+  </div>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D<span>+</span></div><div><b>DukaanPro</b><small>KHATA MANAGEMENT</small></div></div>
+      <div class="shop-picker"><label for="shopSelect">Active shop</label><select id="shopSelect"></select><button id="addShopBtn" class="outline small-btn">＋ Add shop</button></div>
+      <nav id="nav">
+        <button data-page="dashboard" class="nav-item active">▦ <span>Dashboard</span></button>
+        <button data-page="customers" class="nav-item">♙ <span>Customers</span></button>
+        <button data-page="transactions" class="nav-item">↔ <span>Udhaar & Payments</span></button>
+        <button data-page="reports" class="nav-item">▤ <span>Reports</span></button>
+        <button data-page="settings" class="nav-item">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo mode · Data on this device<button id="logoutBtn" class="text-btn">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow" id="pageEyebrow">OVERVIEW</div><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><span id="todayLabel"></span><button id="quickEntryBtn" class="primary">＋ New entry</button></div></header>
+      <section id="pageContent"></section>
+      <footer>© <span id="year"></span> DukaanPro Khata <span>· Secure production setup required before real customer use</span></footer>
+    </main>
+  </div>
+  <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h3 id="modalTitle">Add</h3><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div><div id="modalBody"></div><div class="modal-actions"><button class="outline" value="cancel">Cancel</button><button id="modalSubmit" class="primary" value="default">Save</button></div></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
